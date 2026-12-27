@@ -7,21 +7,9 @@ import (
 	"github.com/adsrx222/SpectralSpy/fingerprint"
 )
 
-// Config separates alignment timing from acceptance policy. Profile must describe
-// both the query and catalog. Default thresholds retain permissive acceptance;
-// tune stricter settings against independent positive and negative queries.
-type Config struct {
-	Profile           fingerprint.Profile
-	MinAlignedMatches int
-	MinScore          float64
-	MinConfidence     float64 // applied only when a runner-up exists
-}
-
 func DefaultConfig() Config {
 	return Config{Profile: fingerprint.Default().Profile(), MinAlignedMatches: 1, MinConfidence: 1}
 }
-
-type Matcher struct{ config Config }
 
 func New(config Config) (*Matcher, error) {
 	if config.Profile.Version != fingerprint.AlgorithmVersion || config.Profile.ID == "" || config.Profile.SampleRate <= 0 || config.Profile.HopSize <= 0 {

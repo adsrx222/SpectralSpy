@@ -152,3 +152,18 @@ type Report struct {
 	Quality           []Quality     `json:"identification_rejection_summary"`
 	Robustness        []Quality     `json:"robustness_summary"`
 }
+
+type Runner struct {
+	Config    Config
+	Transform Transform
+}
+
+type preparedQuery struct {
+	query   Query
+	samples []float64
+}
+
+type qualityKey struct {
+	condition string
+	duration  float64
+}

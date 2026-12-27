@@ -16,15 +16,6 @@ var (
 	ErrIncompatibleProfile = errors.New("incompatible fingerprint profile")
 )
 
-type offsetKey struct {
-	song string
-	bin  int64
-}
-type evidence struct {
-	score   float64
-	matches int
-}
-
 func betterCandidate(a, b Candidate) bool {
 	if a.Score != b.Score {
 		return a.Score > b.Score

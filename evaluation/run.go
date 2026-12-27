@@ -15,16 +15,6 @@ import (
 	"github.com/adsrx222/SpectralSpy/matching"
 )
 
-type Runner struct {
-	Config    Config
-	Transform Transform
-}
-
-type preparedQuery struct {
-	query   Query
-	samples []float64
-}
-
 // Run indexes full catalog tracks and replays the same sampled excerpts under
 // every condition. Timed extraction excludes indexing, decoding and transforms;
 // timed matching excludes candidate retrieval. Quality is counted once per case,

@@ -11,15 +11,6 @@ import (
 
 var ErrInvalidSamples = errors.New("invalid audio samples")
 
-// Engine is immutable after construction and safe for concurrent calls. Callers
-// must not modify input samples while extraction is running.
-type Engine struct {
-	config  Config
-	profile Profile
-	window  []float64
-	weights []float64
-}
-
 func New(config Config) (*Engine, error) {
 	if err := config.Validate(); err != nil {
 		return nil, fmt.Errorf("fingerprint configuration: %w", err)

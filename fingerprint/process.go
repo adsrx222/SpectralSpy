@@ -7,15 +7,6 @@ import (
 	"time"
 )
 
-// Result carries extraction provenance along with fingerprints, nonempty peak
-// frames, and stage timings. Profile must match the catalog used for matching.
-type Result struct {
-	Fingerprints []Fingerprint
-	Peaks        [][]ConstellationPoint
-	Profile      Profile
-	Metrics      StageMetrics
-}
-
 // Process extracts fingerprints. It returns no partial result on error. Samples
 // must be finite mono values at the configured sample rate; input is not modified.
 func (e *Engine) Process(ctx context.Context, samples []float64) (Result, error) {

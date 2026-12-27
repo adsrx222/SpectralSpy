@@ -12,24 +12,6 @@ import (
 // produced by the original engine before using this version's queries.
 const AlgorithmVersion = "spectralspy-v2"
 
-// Config describes extraction. Start with DefaultConfig and change only the
-// required settings. Samples must already be mono at SampleRate.
-type Config struct {
-	SampleRate           int
-	WindowSize           int
-	HopSize              int
-	PeakNeighborhoodTime int
-	PeakNeighborhoodFreq int
-	TargetTimeStart      int
-	TargetTimeEnd        int
-	TargetFreqBins       int
-	MaxFanOut            int
-	MaxPeaksPerFrame     int
-	ThresholdFactor      float64
-	// Workers is a per-call limit; zero uses runtime.GOMAXPROCS(0).
-	Workers int
-}
-
 func DefaultConfig() Config {
 	return Config{
 		SampleRate: SAMPLE_RATE, WindowSize: WINDOW_SIZE, HopSize: HOP_SIZE,
@@ -61,16 +43,6 @@ func (c Config) Validate() error {
 		return fmt.Errorf("workers must be nonnegative")
 	}
 	return nil
-}
-
-// Profile identifies compatible extraction settings. Workers is excluded because
-// concurrency does not affect fingerprint content. Persist this beside a catalog
-// when implementing storage that supports metadata.
-type Profile struct {
-	Version    string
-	ID         string
-	SampleRate int
-	HopSize    int
 }
 
 func (c Config) profile() Profile {

@@ -68,16 +68,12 @@ func performanceSummary(raw []Timing) []Performance {
 }
 
 func qualitySummary(raw []Trial, tolerance float64) []Quality {
-	type key struct {
-		condition string
-		duration  float64
-	}
-	groups := map[key][]Trial{}
+	groups := map[qualityKey][]Trial{}
 	for _, trial := range raw {
-		k := key{trial.Condition, trial.Duration}
+		k := qualityKey{trial.Condition, trial.Duration}
 		groups[k] = append(groups[k], trial)
 	}
-	keys := make([]key, 0, len(groups))
+	keys := make([]qualityKey, 0, len(groups))
 	for k := range groups {
 		keys = append(keys, k)
 	}

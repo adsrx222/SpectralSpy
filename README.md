@@ -1,210 +1,125 @@
 # SpectralSpy
 
-> Pure Golang implementation of an audio fingerprinting algorithm.
+v1.0.0 · [MIT License](LICENSE)
 
-## Overview
+SpectralSpy is a Go library for extracting spectral fingerprints and matching
+short audio excerpts against caller-supplied candidate occurrences. A SQLite/Gin
+application remains under `src`; the core packages do not require a database,
+HTTP framework, or audio-file decoder.Extraction uses windowed FFTs, 
+local-maximum/local-average peak selection, and spectral-pair hashes.
 
-SpectralSpy provides audio identification by generating spectral fingerprints from raw audio data. By leveraging time-frequency spectral analysis and adaptive thresholding, it converts audio signals into compact hash representations capable of matching audio snippets against a database with low latency and high accuracy.
+- Matching, candidates prepared: **0.584 ms median / 2.04 ms P95**.
+- Known-song recall: **100% (60/60)**.
+- Correct-song offsets within 100 ms: **66.7% (40/60)**.
+- Unknown false accepts: **56.7% (17/30)**.
 
-### Key Features
+[Full benchmark results](#results--2026-12-27)
 
-- **Constant False Alarm Rate (CFAR) Filtering:** Employs adaptive CFAR thresholding during peak selection to increase fingerprint extraction robustness against background noise and signal interference.
-- **Concurrency & Multithreading:** Utilizes Go native concurrency to parallelize processing, maximizing overall pipeline throughput while minimizing processing latency.
-- **Distortion & Transcoding Resilient:** Tested and verified against severe audio degradations, including transcoding codecs, dynamic compression, parametric EQ adjustments, room reverberation, and variable bitrates.
-- **Database & Storage Integration:** Native support for SQLite and D1 key-value storage for fast database lookups.
-
-## Architecture
+## Packages
 
 ```text
-SpectralSpy
-├── benchmark-results
-├── cmd
-│   ├── benchmark
-│   │   └── main.go
-│   └── data
-│       └── main.go
-├── go.mod
-├── go.sum
-├── src
-│   ├── benchmark.go
-│   ├── data.go
-│   ├── db.go
-│   ├── fp-engine
-│   │   └── fingerprint.go
-│   ├── schema.sql
-│   ├── server.go
-│   ├── src_test.go
-│   └── testutil.go
-└── workspace
+fingerprint/          Configurable extraction, profiles, and extraction benchmarks
+matching/             Candidate ranking, decisions, and matching benchmarks
+evaluation/           In-memory corpus evaluation and reproducible reports
+cmd/benchmark/        Core extraction/matching/quality/robustness evaluator
+cmd/benchmark-app/    Separate SQLite lookup and local HTTP replay benchmark
+cmd/data/             Existing SQLite ingestion command
+src/                  Existing SQLite/Gin application and schema
+internal/audiofile/   Shared WAV preparation
+internal/benchaudio/   Evaluation manifests and optional FFmpeg transforms
 ```
 
-## Installation
+## Installation and library use
 
-This project is a Go package and should follow standard Go package installation and usage conventions.
-
-Install the package with:
+Use Go 1.25.1 or a compatible newer toolchain:
 
 ```bash
-go get [github.com/adsrx222/SpectralSpy](https://github.com/adsrx222/SpectralSpy)
+go get github.com/adsrx222/SpectralSpy/fingerprint
+go get github.com/adsrx222/SpectralSpy/matching
 ```
 
-Import and use the package from your Go project:
+The engine accepts finite mono samples at its configured sample rate. It does not
+open audio files, resample, or normalize them:
 
 ```go
-import "[github.com/adsrx222/SpectralSpy](https://github.com/adsrx222/SpectralSpy)"
-```
-
-For local development, clone the repository and use the standard Go tooling:
-
-```bash
-git clone [https://github.com/adsrx222/SpectralSpy.git](https://github.com/adsrx222/SpectralSpy.git)
-cd SpectralSpy
-
-go get .
-```
-
-## Usage
-
-### Go Package Usage
-
-Use the package through its exported Go APIs:
-
-```go
-package main
+package example
 
 import (
     "context"
-    "fmt"
 
-    "[github.com/adsrx222/SpectralSpy](https://github.com/adsrx222/SpectralSpy)"
+    "github.com/adsrx222/SpectralSpy/fingerprint"
 )
 
-func main() {
-    ctx := context.Background()
-    fmt.Println("SpectralSpy initialized")
+func Extract(ctx context.Context, samples []float64) (fingerprint.Result, error) {
+    return fingerprint.Default().Process(ctx, samples)
 }
 ```
 
-### Data Processing
+## Core evaluation
 
-To process data using the project's data-processing entry point:
+A manifest explicitly separates indexed recordings from recordings absent from the catalog:
 
-```bash
-go run ./path/to/sqlite_db.sqlite
+```json
+{
+  "catalog": [
+    {"id": "track-a", "path": "audio/a.wav"},
+    {"id": "track-b", "path": "audio/b.wav"}
+  ],
+  "unknown": [
+    {"id": "held-out-c", "path": "audio/c.wav"}
+  ]
+}
 ```
 
-Replace `./path/to/sqlite_db.sqlite` with the path to the SQLite database to be processed.
-
-## Benchmarks
-
-Run the benchmark suite with:
+Paths are relative to the manifest. At least two catalog tracks and one unknown
+track are required. IDs and exact decoded recordings must be distinct. Every
+recording must supply the requested durations and distinct excerpt offsets; the
+runner fails instead of silently shortening audio. For the defaults, use full
+recordings longer than five seconds. Prefer a consistent recording format to
+limit preparation differences.
 
 ```bash
-go run cmd/benchmark/main.go \
-  --output="./path/to/benchmark-results" \
-  --dbpath="./path/to/db/db.sqlite" \
-  --waveform="./path/to/waveforms"
+go run ./cmd/benchmark \
+  --manifest ./workspace/corpus.json \
+  --output ./benchmark-results \
+  --durations 0.5,1,2,5 \
+  --queries 3 --repeats 5 --warmup 1 --seed 42 \
+  --machine "describe CPU and RAM here"
 ```
 
-Benchmark sample data is supplemented by a directory of .WAV files specified by `--waveform`. 
-Benchmark results should be written to the directory specified by `--output`.
+### Results
 
-### Benchmark Environment
+Apple M2 Pro · 16 GiB RAM · macOS 26.5.2 · Go 1.25.1  
+20 indexed / 10 unknown tracks · 360 excerpts · 2,880 quality trials · 5 timing repeats
 
-| Property | Value |
-|---|---|
-| CPU | Apple M2 Pro |
-| GPU | N/A |
-| RAM | 16 GB |
-| OS | macOS 26.5.2 |
-| Go version | 1.25.1 |
+[Raw report](benchmark-results/core-20261227T104036Z-1950421206/report.json)
 
-### Performance Results
+#### In-memory timing
 
-| Benchmark | Result | Notes |
-|---|---:|---|
-| Mean processing latency | 13.0 ms | Mean across 10 audio-duration benchmarks from 0.5–18.5 s |
-| P95 latency | 24.6 ms | Mean P95 across 10 audio-duration benchmarks |
-| P99 latency | 27.4 ms | Mean P99 across 10 audio-duration benchmarks |
-| Peak hash rate | 4,596 hashes/s | Maximum measured hash rate at 4.5 s audio duration |
-| Mean hash rate | 3,356 hashes/s | Mean across the 10 audio-duration benchmarks |
+| Query (s) | Extraction P50 (ms) | Extraction P95 (ms) | Matching P50 (ms) | Matching P95 (ms) |
+|---:|---:|---:|---:|---:|
+| 0.5 | 1.064 | 2.158 | 0.004 | 0.030 |
+| 1 | 1.659 | 4.395 | 0.073 | 0.301 |
+| 2 | 2.619 | 7.260 | 0.216 | 0.899 |
+| 5 | 5.420 | 11.024 | 0.584 | 2.042 |
 
-### Accuracy / Quality Results
+#### Identification/rejection — clean
 
-| Metric | Result | Notes |
-|---|---:|---|
-| Reverb | 100% | 120/120 trials correct across low, moderate, high, and extreme reverberation |
-| EQ | 100% | 120/120 trials correct across subtle, moderate, extreme, and surgical EQ |
-| Compression | 100% | 90/90 trials correct across low, medium, and high compression |
-| Bitrate | 100% | 150/150 trials correct across 256, 160, 96, 48, and 16 kbps |
-| Noise | 100% | Correct-rate reported as 1.0 at the tested noise level |
-
-### Robustness Results
-
-#### Reverberation
-
-| Condition | Hash Survival | Accuracy | Hash Rate |
-|---|---:|---:|---:|
-| Low Reverberation | 46.10% | 100% | 4,324.8 hashes/s |
-| Moderate Reverberation | 31.13% | 100% | 3,165.7 hashes/s |
-| High Reverberation | 19.36% | 100% | 3,534.4 hashes/s |
-| Extreme Reverberation | 54.40% | 100% | 2,401.6 hashes/s |
-
-#### EQ
-
-| Condition | Hash Survival | Accuracy | Hash Rate |
-|---|---:|---:|---:|
-| Subtle | 95.60% | 100% | 5,749.8 hashes/s |
-| Moderate | 92.48% | 100% | 4,763.5 hashes/s |
-| Extreme | 89.43% | 100% | 4,621.6 hashes/s |
-| Surgical | 89.01% | 100% | 5,825.2 hashes/s |
-
-#### Compression
-
-| Condition | Compression Ratio | Hash Survival | Accuracy | Hash Rate |
-|---|---:|---:|---:|---:|
-| Low Compression | 1.72:1 | 80.85% | 100% | 4,974.1 hashes/s |
-| Medium Compression | 3.94:1 | 52.48% | 100% | 5,659.6 hashes/s |
-| High Compression | 12.75:1 | 44.89% | 100% | 5,046.0 hashes/s |
-
-#### Bitrate
-
-| Bitrate | Hash Survival | Accuracy | Hash Rate |
-|---:|---:|---:|---:|
-| 256 kbps | 91.49% | 100% | 10,148.4 hashes/s |
-| 160 kbps | 82.98% | 100% | 3,514.8 hashes/s |
-| 96 kbps | 61.70% | 100% | 2,808.5 hashes/s |
-| 48 kbps | 46.81% | 100% | 2,897.5 hashes/s |
-| 16 kbps | 46.81% | 100% | 2,959.7 hashes/s |
-
-### Processing Performance by Audio Duration
-
-| Audio Duration | Mean Processing | P95 | P99 | Hash Count | Hash Rate |
+| Query (s) | Correct / known | Wrong / known | Rejected / known | False accepts / unknown | Offset ≤100 ms / correct |
 |---:|---:|---:|---:|---:|---:|
-| 0.5 s | 5.09 ms | 13.41 ms | 16.61 ms | 4 | 785.2 hashes/s |
-| 2.5 s | 12.20 ms | 22.83 ms | 24.17 ms | 47 | 3,851.9 hashes/s |
-| 4.5 s | 10.23 ms | 23.56 ms | 29.33 ms | 47 | 4,595.7 hashes/s |
-| 6.5 s | 14.07 ms | 29.84 ms | 31.76 ms | 47 | 3,341.2 hashes/s |
-| 8.5 s | 11.94 ms | 21.08 ms | 24.30 ms | 47 | 3,937.4 hashes/s |
-| 10.5 s | 13.58 ms | 22.57 ms | 25.74 ms | 47 | 3,460.6 hashes/s |
-| 12.5 s | 14.44 ms | 26.32 ms | 28.92 ms | 47 | 3,254.4 hashes/s |
-| 14.5 s | 16.08 ms | 32.46 ms | 41.25 ms | 47 | 2,922.4 hashes/s |
-| 16.5 s | 12.10 ms | 21.48 ms | 23.01 ms | 47 | 3,884.2 hashes/s |
-| 18.5 s | 10.30 ms | 17.11 ms | 18.93 ms | 47 | 4,565.2 hashes/s |
+| 0.5 | 0/60 | 0/60 | 60/60 | 0/30 | — |
+| 1 | 53/60 | 1/60 | 6/60 | 6/30 | 25/53 |
+| 2 | 59/60 | 0/60 | 1/60 | 7/30 | 32/59 |
+| 5 | 60/60 | 0/60 | 0/60 | 17/30 | 40/60 |
 
-### Benchmark Methodology
+#### Robustness — 5-second queries
 
-1. HTTP Workload Generation: Tested using Vegeta HTTP load testing against the POST /identify endpoint over a range of target rates (50–1,000 req/s).
-2. Audio Sample Dataset: 100,089 sample queries extracted across a database of candidate tracks.
-3. Signal Processing Evaluation: Benchmarked over 30 trial iterations per audio duration window (0.00s to 2.00s in 0.25s steps).
-4. Robustness Transformations: Evaluated across synthetic perturbations covering bitrate drop, compression ratio, EQ filtering, and acoustic reverberation.
-
-## Results Summary
-
-**Performance:** Under sub-saturation conditions (≤200 req/s), P50 query latency remains beneath 3.5ms. Average audio signal extraction time for a 1.0-second query window is ~7.17ms.
-
-**Accuracy:** Maintained a 100% correct track identification rate across all tested audio distortions including extreme reverberation, heavy compression, aggressive EQ notch filtering, and bitrate reductions down to 16 kbps.
-
-**Scalability:** Handles throughput reliably up to ~435 req/s before queuing delays affect response latencies.
-
-**Limitations:** Hash survival rates decrease under room reverberation (down to 16.86%) and dynamic range compression (down to 45.29%), though matching accuracy remains uncompromised due to offset alignment scoring.
+| Condition | Correct / known | False accepts / unknown | Offset ≤100 ms / correct |
+|---|---:|---:|---:|
+| Noise, 30 dB SNR | 60/60 | 15/30 | 40/60 |
+| Noise, 10 dB SNR | 60/60 | 15/30 | 38/60 |
+| Noise, 0 dB SNR | 60/60 | 15/30 | 33/60 |
+| Noise, −5 dB SNR | 60/60 | 13/30 | 28/60 |
+| Clipping, ±0.3 | 60/60 | 15/30 | 40/60 |
+| Low-pass, 2 kHz | 60/60 | 17/30 | 39/60 |
+| Echo, 80 ms / 0.4 decay | 60/60 | 13/30 | 38/60 |

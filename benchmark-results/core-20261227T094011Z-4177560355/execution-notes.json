@@ -1,0 +1,19 @@
+{
+  "completed_report_validated": true,
+  "cli_wall_seconds": 443.99,
+  "evaluation_phase_seconds": 21.526643,
+  "preparation_and_cli_overhead_seconds_approx": 422.46335700000003,
+  "normalized_float64_sample_storage_bytes": 2966548248,
+  "timing_wrapper_exit_status": 1,
+  "timing_wrapper_diagnostic": "BSD time could not query kern.clockrate in the sandbox after the benchmark wrote its completed report. Peak-memory and detailed CPU accounting are not used.",
+  "readme_modified": false,
+  "manifest_path_repair": "Paths changed from workspace/waveforms/... to waveforms/... after moving the manifest under workspace. IDs and catalog/unknown split unchanged.",
+  "limitations": [
+    "One local run",
+    "Uncommitted working tree",
+    "Single artist",
+    "Only 20 indexed and 10 held-out source recordings",
+    "Repeated excerpts and conditions are correlated",
+    "No codec, SQLite, HTTP or real acoustic capture evaluation"
+  ]
+}

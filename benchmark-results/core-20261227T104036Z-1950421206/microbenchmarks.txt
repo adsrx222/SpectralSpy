@@ -1,0 +1,87 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/adsrx222/SpectralSpy/fingerprint
+cpu: Apple M2 Pro
+BenchmarkExtraction/seconds=1/workers=1-10         	     436	   2686064 ns/op	       372.3 audio_s/s	         1.000 fingerprints/audio_s	 1441077 B/op	      76 allocs/op
+BenchmarkExtraction/seconds=1/workers=1-10         	     380	   2802271 ns/op	       356.9 audio_s/s	         1.000 fingerprints/audio_s	 1441093 B/op	      76 allocs/op
+BenchmarkExtraction/seconds=1/workers=1-10         	     445	   2879278 ns/op	       347.3 audio_s/s	         1.000 fingerprints/audio_s	 1441076 B/op	      76 allocs/op
+BenchmarkExtraction/seconds=1/workers=1-10         	     438	   2908919 ns/op	       343.8 audio_s/s	         1.000 fingerprints/audio_s	 1441076 B/op	      76 allocs/op
+BenchmarkExtraction/seconds=1/workers=1-10         	     429	   2967949 ns/op	       336.9 audio_s/s	         1.000 fingerprints/audio_s	 1441078 B/op	      76 allocs/op
+BenchmarkExtraction/seconds=1/workers=0-10         	     524	   1977617 ns/op	       505.7 audio_s/s	         1.000 fingerprints/audio_s	 2359730 B/op	     118 allocs/op
+BenchmarkExtraction/seconds=1/workers=0-10         	     698	   1688971 ns/op	       592.1 audio_s/s	         1.000 fingerprints/audio_s	 2359649 B/op	     118 allocs/op
+BenchmarkExtraction/seconds=1/workers=0-10         	     708	   1735769 ns/op	       576.1 audio_s/s	         1.000 fingerprints/audio_s	 2359606 B/op	     118 allocs/op
+BenchmarkExtraction/seconds=1/workers=0-10         	     669	   2000837 ns/op	       499.8 audio_s/s	         1.000 fingerprints/audio_s	 2359603 B/op	     118 allocs/op
+BenchmarkExtraction/seconds=1/workers=0-10         	     735	   1778947 ns/op	       562.1 audio_s/s	         1.000 fingerprints/audio_s	 2359622 B/op	     118 allocs/op
+BenchmarkExtraction/seconds=5/workers=1-10         	     100	  11979021 ns/op	       417.4 audio_s/s	         2.600 fingerprints/audio_s	 6558491 B/op	     294 allocs/op
+BenchmarkExtraction/seconds=5/workers=1-10         	      92	  13025945 ns/op	       383.8 audio_s/s	         2.600 fingerprints/audio_s	 6558497 B/op	     294 allocs/op
+BenchmarkExtraction/seconds=5/workers=1-10         	      98	  12165259 ns/op	       411.0 audio_s/s	         2.600 fingerprints/audio_s	 6558490 B/op	     294 allocs/op
+BenchmarkExtraction/seconds=5/workers=1-10         	     100	  12097701 ns/op	       413.3 audio_s/s	         2.600 fingerprints/audio_s	 6558502 B/op	     294 allocs/op
+BenchmarkExtraction/seconds=5/workers=1-10         	      96	  12068527 ns/op	       414.3 audio_s/s	         2.600 fingerprints/audio_s	 6558502 B/op	     294 allocs/op
+BenchmarkExtraction/seconds=5/workers=0-10         	     272	   5001700 ns/op	       999.7 audio_s/s	         2.600 fingerprints/audio_s	 7739483 B/op	     348 allocs/op
+BenchmarkExtraction/seconds=5/workers=0-10         	     273	   4713170 ns/op	      1061 audio_s/s	         2.600 fingerprints/audio_s	 7739471 B/op	     348 allocs/op
+BenchmarkExtraction/seconds=5/workers=0-10         	     268	   4350610 ns/op	      1149 audio_s/s	         2.600 fingerprints/audio_s	 7739486 B/op	     348 allocs/op
+BenchmarkExtraction/seconds=5/workers=0-10         	     284	   4198610 ns/op	      1191 audio_s/s	         2.600 fingerprints/audio_s	 7739459 B/op	     348 allocs/op
+BenchmarkExtraction/seconds=5/workers=0-10         	     267	   4487940 ns/op	      1114 audio_s/s	         2.600 fingerprints/audio_s	 7739443 B/op	     348 allocs/op
+BenchmarkExtraction/seconds=10/workers=1-10        	      52	  22927841 ns/op	       436.2 audio_s/s	         2.500 fingerprints/audio_s	12985139 B/op	     563 allocs/op
+BenchmarkExtraction/seconds=10/workers=1-10        	      52	  28520921 ns/op	       350.6 audio_s/s	         2.500 fingerprints/audio_s	12985137 B/op	     563 allocs/op
+BenchmarkExtraction/seconds=10/workers=1-10        	      54	  23415985 ns/op	       427.1 audio_s/s	         2.500 fingerprints/audio_s	12985143 B/op	     563 allocs/op
+BenchmarkExtraction/seconds=10/workers=1-10        	      50	  23055368 ns/op	       433.7 audio_s/s	         2.500 fingerprints/audio_s	12985151 B/op	     563 allocs/op
+BenchmarkExtraction/seconds=10/workers=1-10        	      52	  22255679 ns/op	       449.3 audio_s/s	         2.500 fingerprints/audio_s	12985147 B/op	     563 allocs/op
+BenchmarkExtraction/seconds=10/workers=0-10        	     162	   7553124 ns/op	      1324 audio_s/s	         2.500 fingerprints/audio_s	14166138 B/op	     617 allocs/op
+BenchmarkExtraction/seconds=10/workers=0-10        	     156	   7604333 ns/op	      1315 audio_s/s	         2.500 fingerprints/audio_s	14166119 B/op	     617 allocs/op
+BenchmarkExtraction/seconds=10/workers=0-10        	     162	   7582014 ns/op	      1319 audio_s/s	         2.500 fingerprints/audio_s	14166123 B/op	     617 allocs/op
+BenchmarkExtraction/seconds=10/workers=0-10        	     154	   7375535 ns/op	      1356 audio_s/s	         2.500 fingerprints/audio_s	14166134 B/op	     617 allocs/op
+BenchmarkExtraction/seconds=10/workers=0-10        	     163	   7761363 ns/op	      1288 audio_s/s	         2.500 fingerprints/audio_s	14166130 B/op	     617 allocs/op
+PASS
+ok  	github.com/adsrx222/SpectralSpy/fingerprint	46.308s
+goos: darwin
+goarch: arm64
+pkg: github.com/adsrx222/SpectralSpy/matching
+cpu: Apple M2 Pro
+BenchmarkMatching/query=32/songs=1-10         	  226880	      5477 ns/op	        32.00 candidate_rows/op	    2504 B/op	       9 allocs/op
+BenchmarkMatching/query=32/songs=1-10         	  216982	      5360 ns/op	        32.00 candidate_rows/op	    2504 B/op	       9 allocs/op
+BenchmarkMatching/query=32/songs=1-10         	  228560	      5291 ns/op	        32.00 candidate_rows/op	    2504 B/op	       9 allocs/op
+BenchmarkMatching/query=32/songs=1-10         	  218197	      5484 ns/op	        32.00 candidate_rows/op	    2504 B/op	       9 allocs/op
+BenchmarkMatching/query=32/songs=1-10         	  222393	      5329 ns/op	        32.00 candidate_rows/op	    2504 B/op	       9 allocs/op
+BenchmarkMatching/query=32/songs=10-10        	   33945	     36184 ns/op	       320.0 candidate_rows/op	   24488 B/op	     113 allocs/op
+BenchmarkMatching/query=32/songs=10-10        	   32197	     36149 ns/op	       320.0 candidate_rows/op	   24488 B/op	     113 allocs/op
+BenchmarkMatching/query=32/songs=10-10        	   33796	     36638 ns/op	       320.0 candidate_rows/op	   24488 B/op	     113 allocs/op
+BenchmarkMatching/query=32/songs=10-10        	   32330	     37289 ns/op	       320.0 candidate_rows/op	   24488 B/op	     113 allocs/op
+BenchmarkMatching/query=32/songs=10-10        	   33662	     38203 ns/op	       320.0 candidate_rows/op	   24488 B/op	     113 allocs/op
+BenchmarkMatching/query=32/songs=100-10       	    2992	    404155 ns/op	      3200 candidate_rows/op	  321481 B/op	     317 allocs/op
+BenchmarkMatching/query=32/songs=100-10       	    2984	    386917 ns/op	      3200 candidate_rows/op	  321481 B/op	     317 allocs/op
+BenchmarkMatching/query=32/songs=100-10       	    3150	    387105 ns/op	      3200 candidate_rows/op	  321481 B/op	     317 allocs/op
+BenchmarkMatching/query=32/songs=100-10       	    2953	    398949 ns/op	      3200 candidate_rows/op	  321481 B/op	     317 allocs/op
+BenchmarkMatching/query=32/songs=100-10       	    3063	    381082 ns/op	      3200 candidate_rows/op	  321481 B/op	     317 allocs/op
+BenchmarkMatching/query=128/songs=1-10        	   60558	     20435 ns/op	       128.0 candidate_rows/op	    8776 B/op	       9 allocs/op
+BenchmarkMatching/query=128/songs=1-10        	   57302	     20419 ns/op	       128.0 candidate_rows/op	    8776 B/op	       9 allocs/op
+BenchmarkMatching/query=128/songs=1-10        	   60477	     19996 ns/op	       128.0 candidate_rows/op	    8776 B/op	       9 allocs/op
+BenchmarkMatching/query=128/songs=1-10        	   58050	     21174 ns/op	       128.0 candidate_rows/op	    8776 B/op	       9 allocs/op
+BenchmarkMatching/query=128/songs=1-10        	   59415	     19935 ns/op	       128.0 candidate_rows/op	    8776 B/op	       9 allocs/op
+BenchmarkMatching/query=128/songs=10-10       	    8859	    141117 ns/op	      1280 candidate_rows/op	   89896 B/op	     401 allocs/op
+BenchmarkMatching/query=128/songs=10-10       	    8403	    141152 ns/op	      1280 candidate_rows/op	   89896 B/op	     401 allocs/op
+BenchmarkMatching/query=128/songs=10-10       	    8804	    137404 ns/op	      1280 candidate_rows/op	   89896 B/op	     401 allocs/op
+BenchmarkMatching/query=128/songs=10-10       	    9169	    143625 ns/op	      1280 candidate_rows/op	   89896 B/op	     401 allocs/op
+BenchmarkMatching/query=128/songs=10-10       	    8211	    139457 ns/op	      1280 candidate_rows/op	   89896 B/op	     401 allocs/op
+BenchmarkMatching/query=128/songs=100-10      	     793	   1542003 ns/op	     12800 candidate_rows/op	 1194836 B/op	    1181 allocs/op
+BenchmarkMatching/query=128/songs=100-10      	     753	   1582774 ns/op	     12800 candidate_rows/op	 1194831 B/op	    1181 allocs/op
+BenchmarkMatching/query=128/songs=100-10      	     770	   1528650 ns/op	     12800 candidate_rows/op	 1194830 B/op	    1181 allocs/op
+BenchmarkMatching/query=128/songs=100-10      	     736	   1591593 ns/op	     12800 candidate_rows/op	 1194829 B/op	    1181 allocs/op
+BenchmarkMatching/query=128/songs=100-10      	     757	   1573074 ns/op	     12800 candidate_rows/op	 1194830 B/op	    1181 allocs/op
+BenchmarkMatching/query=512/songs=1-10        	   15147	     81153 ns/op	       512.0 candidate_rows/op	   35656 B/op	       9 allocs/op
+BenchmarkMatching/query=512/songs=1-10        	   14467	     79527 ns/op	       512.0 candidate_rows/op	   35656 B/op	       9 allocs/op
+BenchmarkMatching/query=512/songs=1-10        	   15146	     82990 ns/op	       512.0 candidate_rows/op	   35656 B/op	       9 allocs/op
+BenchmarkMatching/query=512/songs=1-10        	   14770	     78953 ns/op	       512.0 candidate_rows/op	   35656 B/op	       9 allocs/op
+BenchmarkMatching/query=512/songs=1-10        	   14625	     82316 ns/op	       512.0 candidate_rows/op	   35656 B/op	       9 allocs/op
+BenchmarkMatching/query=512/songs=10-10       	    2173	    551508 ns/op	      5120 candidate_rows/op	  353321 B/op	    1553 allocs/op
+BenchmarkMatching/query=512/songs=10-10       	    2192	    578076 ns/op	      5120 candidate_rows/op	  353321 B/op	    1553 allocs/op
+BenchmarkMatching/query=512/songs=10-10       	    2071	    567301 ns/op	      5120 candidate_rows/op	  353322 B/op	    1553 allocs/op
+BenchmarkMatching/query=512/songs=10-10       	    2187	    558742 ns/op	      5120 candidate_rows/op	  353322 B/op	    1553 allocs/op
+BenchmarkMatching/query=512/songs=10-10       	    2072	    577360 ns/op	      5120 candidate_rows/op	  353322 B/op	    1553 allocs/op
+BenchmarkMatching/query=512/songs=100-10      	     199	   5900940 ns/op	     51200 candidate_rows/op	 4690007 B/op	    4637 allocs/op
+BenchmarkMatching/query=512/songs=100-10      	     199	   6100536 ns/op	     51200 candidate_rows/op	 4690009 B/op	    4637 allocs/op
+BenchmarkMatching/query=512/songs=100-10      	     200	   5884242 ns/op	     51200 candidate_rows/op	 4690010 B/op	    4637 allocs/op
+BenchmarkMatching/query=512/songs=100-10      	     198	   6180475 ns/op	     51200 candidate_rows/op	 4690008 B/op	    4637 allocs/op
+BenchmarkMatching/query=512/songs=100-10      	     202	   6126028 ns/op	     51200 candidate_rows/op	 4690003 B/op	    4637 allocs/op
+PASS
+ok  	github.com/adsrx222/SpectralSpy/matching	66.176s

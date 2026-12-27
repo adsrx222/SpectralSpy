@@ -1,0 +1,126 @@
+{
+  "catalog": [
+    {
+      "id": "1353e751412bad1f4dec51232caa29aa5763075c",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/One More Time.wav"
+    },
+    {
+      "id": "300945ebe648d2efde347ad3c9f067e602826e62",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Daftendirekt.wav"
+    },
+    {
+      "id": "456937723487d0f0ccaaad7668e0b4afe165ac18",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/High Life.wav"
+    },
+    {
+      "id": "488d553f72215a1b739f7fdf0f6c16396b8625b1",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Revolution 909.wav"
+    },
+    {
+      "id": "5873e21eeb51999b08e24ca2d44b5525acde1791",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Digital Love.wav"
+    },
+    {
+      "id": "6ff9ac89e4c0127bd30e612358c17af732fe101d",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Harder, Better, Faster, Stronger.wav"
+    },
+    {
+      "id": "71f45988fbc46871a4c41cb7c07622f4e33cbd0a",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Face to Face.wav"
+    },
+    {
+      "id": "7c234c38b466f861d2d77c937dc63c5983e85216",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Around the World.wav"
+    },
+    {
+      "id": "868e9788d12746163c8762c81b94f13da9f9418c",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Get Lucky (feat. Pharrell Williams and Nile Rodgers).wav"
+    },
+    {
+      "id": "8bf813fbbe936c634f6ba9ee151e56ec0f7f6c4e",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Superheroes.wav"
+    },
+    {
+      "id": "8c08c74e957c2e9f929020a94da9efa2a8c796ce",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Give Life Back to Music.wav"
+    },
+    {
+      "id": "977856c71bc85336239bd5cdf00f92cf997479bb",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Human After All.wav"
+    },
+    {
+      "id": "a7fdb34c2d712cb6bed5072a8dd16b0c1a4130b2",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Alive.wav"
+    },
+    {
+      "id": "b452fc4000d0b06085a943edaff5a2b052b1d47c",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Robot Rock.wav"
+    },
+    {
+      "id": "b6e2c6f5f9da0c68cb85ac103b9f402a3d56fa6e",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Crescendolls.wav"
+    },
+    {
+      "id": "b7053df19f6e0ff197ca578fcf131139ba212e10",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Da Funk.wav"
+    },
+    {
+      "id": "c800cee47461df5911335cdbbce7ef0bad2504a4",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Rollin' & Scratchin'.wav"
+    },
+    {
+      "id": "d9a64878c264c1d9b6a1cd046b77916a6380ec18",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Technologic.wav"
+    },
+    {
+      "id": "dac742deca176153195b913dbfb39296e8f915d7",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Aerodynamic.wav"
+    },
+    {
+      "id": "eba7e8f1b6eed7c14e88fa524b6b6a6db4c72f74",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Steam Machine.wav"
+    }
+  ],
+  "unknown": [
+    {
+      "id": "3c3a4624ab71117961e2722ea2a07e06f664f60a",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/The Prime Time of Your Life.wav"
+    },
+    {
+      "id": "608b40d749e310c0148d426d047be99a0aa415e6",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Voyager.wav"
+    },
+    {
+      "id": "8a4098f244d33aea898ef937a33dc0f8180ba669",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Oh Yeah.wav"
+    },
+    {
+      "id": "8f659270ce9a3b7acf5c5e179ddd58b9cb57e916",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Short Circuit.wav"
+    },
+    {
+      "id": "981c3545dde1ced1381d1fe76d8d27adfd52afce",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Veridis Quo.wav"
+    },
+    {
+      "id": "a4836171e21f5a62bdae4c022c2fe7382d7fde8c",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Motherboard.wav"
+    },
+    {
+      "id": "a5daae7b266bd36d85832d410ffbe5947ef72173",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Doin' it Right (feat. Panda Bear).wav"
+    },
+    {
+      "id": "eb62a5982822e2459427e6e0894be358a79a27bd",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Fragments of Time (feat. Todd Edwards).wav"
+    },
+    {
+      "id": "ed04f169ac24b0dbca70d0638a6d993101b59d51",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/The Brainwasher.wav"
+    },
+    {
+      "id": "fa9c7df1b4af5cccd5a95d7f653d64b6714a3eda",
+      "path": "/Users/adithyasridhar/GolandProjects/SpectralSpy/workspace/waveforms/Beyond.wav"
+    }
+  ]
+}

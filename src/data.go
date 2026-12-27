@@ -11,11 +11,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	SpectralSpyEngine "github.com/adsrx222/SpectralSpy/src/fp-engine"
+	"github.com/adsrx222/SpectralSpy/fingerprint"
 	"github.com/vmihailenco/msgpack/v5"
 )
 
-type Model [2]string 
+type Model []string
 type Models []Model
 
 func loadModel(modelPath string) (Models, error) {
@@ -44,19 +44,19 @@ func loadModel(modelPath string) (Models, error) {
 }
 
 func saveModel(modelPath string, models Models) error {
-	data, err := json.MarshalIndent(models, "", " ") 
-	if err != nil { 
+	data, err := json.MarshalIndent(models, "", " ")
+	if err != nil {
 		return fmt.Errorf("failed encoding models: %w", err)
 	}
 
-	if err := os.WriteFile(modelPath, data, 0644); err != nil { 
+	if err := os.WriteFile(modelPath, data, 0644); err != nil {
 		return fmt.Errorf("failed writing model.json: %w", err)
 	}
 
 	return nil
 }
 
-func processFingerprints(ctx context.Context, db *sql.DB, songID string, fps []SpectralSpyEngine.Fingerprint) error {
+func processFingerprints(ctx context.Context, db *sql.DB, songID string, fps []fingerprint.Fingerprint) error {
 	if len(fps) == 0 {
 		return nil // exit if len = 0
 	}
@@ -110,7 +110,7 @@ func processFingerprints(ctx context.Context, db *sql.DB, songID string, fps []S
 	return tx.Commit()
 }
 
-func processConstellation(workspacePath, songID string, constellation [][]SpectralSpyEngine.ConstellationPoint) error {
+func processConstellation(workspacePath, songID string, constellation [][]fingerprint.ConstellationPoint) error {
 	constellationBytes, err := msgpack.Marshal(constellation)
 	if err != nil {
 		return fmt.Errorf("failed encoding peaks: %w", err)
@@ -125,14 +125,17 @@ func processConstellation(workspacePath, songID string, constellation [][]Spectr
 }
 
 func processSamples(ctx context.Context, db *sql.DB, songID, workspacePath string, samples []float64) error {
-	fps, constellation := SpectralSpyEngine.ProcessWithPeaks(ctx, samples)
-	
-	err := processFingerprints(ctx, db, songID, fps)
+	result, err := fingerprint.Default().Process(ctx, samples)
+	if err != nil {
+		return fmt.Errorf("extract fingerprints: %w", err)
+	}
+
+	err = processFingerprints(ctx, db, songID, result.Fingerprints)
 	if err != nil {
 		return fmt.Errorf("Processing fingerprint error: %w", err)
 	}
 
-	err = processConstellation(workspacePath, songID, constellation)
+	err = processConstellation(workspacePath, songID, result.Peaks)
 	if err != nil {
 		return fmt.Errorf("Processing constellation error: %w", err)
 	}
@@ -170,7 +173,7 @@ func RunDP(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return err // determine legitimacy of source files
 	}
-    
+
 	fmt.Printf("Found %d WAV files in workspace.\n", len(files))
 
 	for _, schemaPath := range schemaPaths {
@@ -190,15 +193,18 @@ func RunDP(ctx context.Context, db *sql.DB) error {
 				return fmt.Errorf("failed to execute query %s in %s: %w", query, schemaPath, err)
 			}
 		}
-        fmt.Printf("Successfully applied schema: %s\n", schemaPath)
+		fmt.Printf("Successfully applied schema: %s\n", schemaPath)
 	}
 
-    total := len(files)
+	total := len(files)
 	// for each .wav file in input, produce db inserts, model update, and constellation save
 	for i, path := range files {
-        filename := filepath.Base(path)
-        
-        fmt.Printf("[%d/%d] Processing %s...\n", i+1, total, filename)
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		filename := filepath.Base(path)
+
+		fmt.Printf("[%d/%d] Processing %s...\n", i+1, total, filename)
 
 		songID := getSongID(path)
 
@@ -210,6 +216,9 @@ func RunDP(ctx context.Context, db *sql.DB) error {
 
 		err = processSamples(ctx, db, songID, workspacePath, samples)
 		if err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
 			log.Printf("Error post-processing %s: %v", path, err)
 			continue
 		}
@@ -219,8 +228,8 @@ func RunDP(ctx context.Context, db *sql.DB) error {
 			log.Printf("Error model: %v", err)
 			continue
 		}
-        
-        fmt.Printf("[%d/%d] Successfully processed %s\n", i+1, total, filename)
+
+		fmt.Printf("[%d/%d] Successfully processed %s\n", i+1, total, filename)
 	}
 
 	return nil
